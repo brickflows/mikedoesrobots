@@ -250,6 +250,27 @@ a:hover .arrow {
   color: var(--faint);
 }
 
+/* CV and Portfolio stay together and wrap as a pair on small screens. */
+.links__docs {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  gap: 18px;
+}
+
+.links .doc {
+  color: var(--ink);
+}
+
+.links .doc span {
+  padding-bottom: 1px;
+  border-bottom: 1px solid #cfcfcb;
+  transition: border-color 0.2s;
+}
+
+.links .doc:hover span {
+  border-bottom-color: var(--ink);
+}
+
 .section {
   padding-top: 36px;
 }
