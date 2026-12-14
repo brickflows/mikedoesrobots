@@ -1,18 +1,20 @@
 ---
-import '@fontsource-variable/geist-mono';
-import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource-variable/inter';
 import '../styles/global.css';
 
 interface Props {
   title: string;
   description: string;
-  sheet: string;
-  dwg: string;
   image?: string;
   noindex?: boolean;
+  /** home: 600 px column · page: 720 px (default) · wide: 1040 px, for the portfolio pages */
+  width?: 'home' | 'page' | 'wide';
+  /** Left over from the old drawing-sheet design; no longer shown. */
+  sheet?: string;
+  dwg?: string;
 }
 
-const { title, description, sheet, dwg, image = '/media/cafe/hero.webp', noindex = false } = Astro.props;
+const { title, description, image = '/media/cafe/hero.webp', noindex = false, width = 'page' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
 const email = 'michealadedirann@gmail.com';
@@ -27,84 +29,56 @@ const email = 'michealadedirann@gmail.com';
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
-    <meta name="theme-color" content="#f4f2ec" />
+    <meta name="theme-color" content="#ffffff" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="mikedoesrobots" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@mikedoesrobots" />
-    <link rel="preload" href="/fonts/OverusedGrotesk-VF.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <script is:inline>
-      document.documentElement.classList.add('js');
-    </script>
   </head>
-  <body>
-    <header class="nav">
-      <div class="wrap nav__in">
-        <a class="brand" href="/">mikedoesrobots<span>.</span></a>
-        <nav class="nav__links" aria-label="Main">
+  <body class={`w-${width}`}>
+    <div class="page">
+      <header class="top" id="top">
+        <a class="brand" href="/">mikedoesrobots<span>.com</span></a>
+        <nav aria-label="Main">
           <a href="/#work">Work</a>
-          <a href="/#method">Method</a>
+          <a href="/#experience">Experience</a>
           <a href="/#about">About</a>
-          <a href="/#blog">Blog</a>
           <a href="/portfolio/">Portfolio</a>
+          <a href="/blog/mechanic-apprenticeship/">Writing</a>
           <a href="#contact">Contact</a>
         </nav>
-        <a class="status label" href="#contact"><i></i>Open to 2027 internships</a>
-      </div>
-    </header>
+      </header>
 
-    <main>
-      <slot />
-    </main>
+      <main>
+        <slot />
+      </main>
 
-    <footer class="contact" id="contact">
-      <img class="contact__bg" src="/media/cafe/night.webp" alt="" width="1600" height="900" loading="lazy" />
-      <div class="wrap contact__body">
-        <p class="label">Contact</p>
-        <h2>Looking for a 2027 internship. <em>Anywhere</em> that builds hardware.</h2>
+      <section class="contact" id="contact">
+        <h2>Looking for a 2027 internship.</h2>
+        <p>Anywhere that builds hardware. The fastest way to reach me is email.</p>
         <div class="contact__links">
-          <a class="btn btn--light" href={`mailto:${email}`}>{email} <span class="arrow">→</span></a>
+          <a class="btn" href={`mailto:${email}`}>{email} →</a>
+          <a href="https://www.linkedin.com/in/michealadediran1885/">LinkedIn</a>
           <a href="https://github.com/brickflows">GitHub</a>
           <a href="https://x.com/mikedoesrobots">X</a>
           <a href="https://www.youtube.com/watch?v=PtR7k8kXTPk">YouTube</a>
         </div>
+      </section>
 
-        <dl class="titleblock">
-          <div><dt>Title</dt><dd>{title}</dd></div>
-          <div><dt>Drawn</dt><dd>M. Adediran, Lagos</dd></div>
-          <div><dt>Dwg no.</dt><dd>{dwg}</dd></div>
-          <div><dt>Rev</dt><dd>A</dd></div>
-          <div><dt>Sheet</dt><dd>{sheet}</dd></div>
-        </dl>
-      </div>
-    </footer>
+      <footer class="foot">
+        <span>© 2026 Micheal Adediran · Lagos</span>
+        <a href="#top">Back to top ↑</a>
+      </footer>
+    </div>
 
     <script>
-      const nav = document.querySelector('.nav');
-      const onScroll = () => nav?.classList.toggle('is-stuck', window.scrollY > 8);
-      onScroll();
-      window.addEventListener('scroll', onScroll, { passive: true });
-
-      const reveals = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver(
-          (entries) => {
-            for (const entry of entries) {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('is-in');
-                io.unobserve(entry.target);
-              }
-            }
-          },
-          { rootMargin: '0px 0px -8% 0px' },
-        );
-        reveals.forEach((el) => io.observe(el));
-      } else {
-        reveals.forEach((el) => el.classList.add('is-in'));
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.querySelectorAll<HTMLVideoElement>('video[autoplay]').forEach((v) => v.pause());
       }
     </script>
   </body>

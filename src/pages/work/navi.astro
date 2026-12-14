@@ -1,0 +1,263 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const m = '/media/navi';
+---
+
+<Base
+  title="NAVI smart cane"
+  description="A smart add-on for the white cane, designed with visually impaired students at the University of Lagos: early-warning sensors, a camera that names what is ahead, a roller tip, a glow strip and a one-press alarm."
+  image={`${m}/final-box.webp`}
+>
+  <header class="cs-head">
+    <div class="cs-head__top label">
+      <a href="/#work">← All work</a>
+      <span>Team project · AAKRUTI 2026 · Top 2 Nigeria, top 10 Africa</span>
+    </div>
+    <h1>NAVI <em>smart cane</em></h1>
+    <p class="cs-head__lede">
+      A white cane finds what it touches at ground level. It misses the gutter a fast walker reaches too late, the
+      signboard at head height, and the driver who can't see you at night. NAVI adds to the cane without replacing it,
+      and it was shaped by the students who use one every day. I lead the mechanical design and 3D printing.
+    </p>
+
+    <dl class="spec">
+      <div><dt class="label">Sensing</dt><dd>Up to 4 m, ultrasonic + LiDAR</dd></div>
+      <div><dt class="label">Prototype</dt><dd>₦72,000 in parts and printing</dd></div>
+      <div><dt class="label">Price</dt><dd>₦140,000, one build</dd></div>
+      <div><dt class="label">My role</dt><dd>Mechanical design & 3D printing</dd></div>
+    </dl>
+
+    <figure class="cs-media">
+      <img src={`${m}/final-box.webp`} alt="Render of NAVI in its box: the black handle with a red button, wrist strap and the folded white shaft." />
+    </figure>
+  </header>
+
+  <section class="chapter">
+    <div class="chapter__side label"><b>A</b>Users</div>
+    <div class="chapter__body">
+      <h2>Built with the people <em>who use it.</em></h2>
+      <div class="prose">
+        <p>
+          Before designing anything, we held open conversations with six visually impaired students at the University
+          of Lagos: five men and one woman, all daily cane users. Every feature in NAVI traces back to something they
+          told us.
+        </p>
+      </div>
+
+      <blockquote class="pull">
+        “I walk fast, and I have fallen into gutters because the cane didn't reach far enough.”
+        <cite>A student we interviewed, University of Lagos</cite>
+      </blockquote>
+
+      <div class="pair">
+        <figure class="fig fig--wide">
+          <img src={`${m}/research-outdoor.webp`} alt="The team in conversation with visually impaired students outdoors on campus." loading="lazy" />
+          <figcaption>Open conversations on campus.</figcaption>
+        </figure>
+        <figure class="fig fig--wide">
+          <img src={`${m}/research-indoor.webp`} alt="Team members interviewing students indoors and taking notes." loading="lazy" />
+          <figcaption>Follow-up sessions, with notes on every request.</figcaption>
+        </figure>
+      </div>
+
+      <div class="table-scroll">
+        <table class="data">
+          <thead>
+            <tr><th scope="col">What they told us</th><th scope="col">What we built</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Fast walkers find gutters and drops too late</td><td class="num">Two sensors that vibrate early</td></tr>
+            <tr><td>Signboards and branches at head height</td><td class="num">A forward camera that names what is ahead</td></tr>
+            <tr><td>Hard to be seen in the dark</td><td class="num">A glow strip along the shaft</td></tr>
+            <tr><td>The tip catches on rough ground</td><td class="num">A roller tip that turns every way</td></tr>
+            <tr><td>No way to call for help after a fall</td><td class="num">A loud alarm at one press</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <div class="chapter__side label"><b>B</b>Design</div>
+    <div class="chapter__body">
+      <h2>First print too big. <em>Back to the drawing board.</em></h2>
+      <div class="prose">
+        <p>
+          My side of NAVI is the mechanical design and the 3D printing. In SolidWorks: a handle split into left and
+          right halves so the electronics can sit inside, a folding shaft in four segments with printed joiners, and
+          swappable tips, including an omni roller.
+        </p>
+        <p>
+          The first handle was too big to hold comfortably once it was printed, so it was scrapped, shrunk and reprinted
+          until it fitted the hand. The students had also asked for a smaller, firmer grip.
+        </p>
+      </div>
+
+      <div class="quad">
+        <figure class="fig fig--crop">
+          <img src={`${m}/first-sketch.webp`} alt="Annotated first sketch of the cane with sensors, buttons and pin-lock shaft." loading="lazy" />
+          <figcaption>First sketch.</figcaption>
+        </figure>
+        <figure class="fig fig--crop">
+          <img src={`${m}/slicer.webp`} alt="The handle laid out in the 3D-printing slicer." loading="lazy" />
+          <figcaption>Handle in the slicer.</figcaption>
+        </figure>
+        <figure class="fig fig--crop">
+          <img src={`${m}/print-too-big.webp`} alt="The first printed handle in red, held in the hand, clearly oversized." loading="lazy" />
+          <figcaption>First print: too big.</figcaption>
+        </figure>
+        <figure class="fig fig--crop">
+          <img src={`${m}/print-right-size.webp`} alt="Reprinted parts at the corrected size." loading="lazy" />
+          <figcaption>Reprinted at the right size.</figcaption>
+        </figure>
+      </div>
+
+      <div class="pair">
+        <figure class="fig fig--wide">
+          <img src={`${m}/prototype-electronics.webp`} alt="The red printed handle opened up, with the ESP32, sensors and battery fitted inside." loading="lazy" />
+          <figcaption>The printed handle with the electronics fitted.</figcaption>
+        </figure>
+        <figure class="fig fig--wide">
+          <img src={`${m}/prototype-electronics-2.webp`} alt="Another view of the printed handle with its wiring and battery." loading="lazy" />
+          <figcaption>The working prototype cost about ₦72,000, electronics and printing included.</figcaption>
+        </figure>
+      </div>
+
+      <div class="pair">
+        <figure class="fig">
+          <img src={`${m}/handle-drawing.webp`} alt="SolidWorks drawing of the handle." loading="lazy" />
+          <figcaption>Handle drawing.</figcaption>
+        </figure>
+        <figure class="fig">
+          <img src={`${m}/tip-drawing.webp`} alt="SolidWorks drawing of the roller tip." loading="lazy" />
+          <figcaption>Roller tip drawing.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <div class="chapter__side label"><b>C</b>Final design</div>
+    <div class="chapter__body">
+      <h2>One cane, <em>every feature they asked for.</em></h2>
+
+      <figure class="fig fig--render">
+        <img src={`${m}/final-handle.webp`} alt="Render of the final handle: black grip, three buttons with a red alarm button, wrist strap." loading="lazy" />
+        <figcaption>The handle: three buttons within thumb reach, and a wrist strap.</figcaption>
+      </figure>
+
+      <div class="pair">
+        <figure class="fig fig--render">
+          <img src={`${m}/roller-tip.webp`} alt="Render of the white omni roller tip on the ground." loading="lazy" />
+          <figcaption>Omni roller tip that turns every way on rough ground.</figcaption>
+        </figure>
+        <figure class="fig fig--render">
+          <img src={`${m}/glow.webp`} alt="Render of the cane in the dark with its blue glow strip lit along the shaft." loading="lazy" />
+          <figcaption>Glow strip along the shaft, so drivers see the cane at night.</figcaption>
+        </figure>
+      </div>
+
+      <figure class="fig fig--render">
+        <img src={`${m}/detect.webp`} alt="Render of the camera detecting a chair, with the spoken message: Chair ahead, 1.3 metres." loading="lazy" />
+        <figcaption>The camera spots a chair and the phone says “Chair ahead, 1.3 metres”.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <div class="chapter__side label"><b>D</b>Electronics</div>
+    <div class="chapter__body">
+      <h2>The cane senses, <em>the phone names.</em></h2>
+      <ol class="steps">
+        <li><b>Cane</b><span>An ultrasonic sensor and a LiDAR sensor on the shaft look up to 4 m ahead.</span></li>
+        <li><b>Alert</b><span>An ESP32 turns each reading into a vibration or a sound, before the cane touches anything.</span></li>
+        <li><b>Phone</b><span>On request, an ESP32-CAM sends a picture to the phone, which names the obstacle and reads it out.</span></li>
+      </ol>
+
+      <div class="trio">
+        <figure class="fig">
+          <img src={`${m}/ultrasonic.webp`} alt="HC-SR04 ultrasonic sensor module." loading="lazy" />
+          <figcaption>HC-SR04 ultrasonic sensor.</figcaption>
+        </figure>
+        <figure class="fig">
+          <img src={`${m}/esp32-cam.webp`} alt="ESP32-CAM board with its camera module." loading="lazy" />
+          <figcaption>ESP32-CAM, the forward camera.</figcaption>
+        </figure>
+        <figure class="fig">
+          <img src={`${m}/app-stairs.webp`} alt="Phone screen showing the camera view with stairs detected at 83 percent confidence." loading="lazy" style="aspect-ratio:4/5;object-fit:cover;object-position:50% 35%" />
+          <figcaption>The phone app picking out stairs at 83% confidence.</figcaption>
+        </figure>
+      </div>
+
+      <div class="prose">
+        <h3>When something fails, it is still a cane</h3>
+      </div>
+      <div class="table-scroll">
+        <table class="data">
+          <tbody>
+            <tr><td>Sensor fails</td><td class="num">It is still a normal white cane.</td></tr>
+            <tr><td>Phone unavailable</td><td class="num">Obstacle detection and alerts carry on without it.</td></tr>
+            <tr><td>Battery low</td><td class="num">The cane beeps, then keeps working as a conventional cane.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <div class="chapter__side label"><b>E</b>Checks</div>
+    <div class="chapter__body">
+      <h2>Load it, <em>then let it breathe.</em></h2>
+      <div class="pair">
+        <figure class="fig">
+          <img src={`${m}/strength-stress.webp`} alt="SolidWorks stress plot of the full cane under a 100 newton load." loading="lazy" />
+          <figcaption>Strength test: the full cane under a 100 N load.</figcaption>
+        </figure>
+        <figure class="fig">
+          <img src={`${m}/strength-fos.webp`} alt="Factor of safety plot for the same load case." loading="lazy" />
+          <figcaption>Factor of safety for the same load.</figcaption>
+        </figure>
+      </div>
+      <div class="pair">
+        <figure class="fig">
+          <img src={`${m}/heat-vents.webp`} alt="Flow simulation of air moving through the cooling vents in the handle." loading="lazy" />
+          <figcaption>Cooling vents were added after our own design review; a heat simulation checks that warm air escapes the handle.</figcaption>
+        </figure>
+        <figure class="fig">
+          <img src={`${m}/testing-lab.webp`} alt="Team members testing the electronics on a lab bench." loading="lazy" />
+          <figcaption>Tested in experiments, not just on paper.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <div class="chapter__side label"><b>F</b>Product</div>
+    <div class="chapter__body">
+      <h2>One build, <em>priced for Nigeria.</em></h2>
+      <div class="prose">
+        <p>
+          NAVI is one build with every feature at ₦140,000. A plain white cane costs ₦20,000 to ₦25,000 here, but it
+          only finds what it touches. Imported canes with sensors cost ₦340,000 for a generic ultrasonic cane and over
+          ₦1.1 million for the WeWALK Smart Cane 2, before shipping and import duty.
+        </p>
+        <h3>Next</h3>
+        <p>
+          Five test canes and a first phone app, then a pilot with 20 canes at two Lagos schools for the visually
+          impaired.
+        </p>
+        <h3>Team</h3>
+        <p>
+          Team Prime: Rahimat Yusuf, Oluwalolope Adeleye, Kehinde Adeboye and me, mentored by Dr. Adebayo Ogundare.
+          Top 2 in Nigeria and top 10 in Africa at AAKRUTI 2026, healthcare innovation track.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <a class="next" href="/work/cafe-racer/">
+    <span class="label">Next project</span>
+    <span>Café racer concept <span class="arrow">→</span></span>
+  </a>
+</Base>

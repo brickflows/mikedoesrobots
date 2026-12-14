@@ -1,301 +1,265 @@
 ---
 import Base from '../layouts/Base.astro';
 
+const email = 'michealadedirann@gmail.com';
+
+// Your photo. To swap it: change PORTRAIT in scripts/prep-home.py and run the script again.
+const photo = '/media/home/portrait.webp';
+
+const navi = {
+  title: 'NAVI smart cane',
+  text: 'A smart add-on for the white cane, designed with six visually impaired students. Two sensors vibrate before you reach an obstacle, a small camera names what is ahead through the phone, a roller tip turns every way, a glow strip shows at night and one press sounds an alarm. I lead the mechanical design and 3D printing in a team of four.',
+  tools: 'SolidWorks · 3D printing · ESP32',
+  status: 'AAKRUTI 2026 · Top 2 Nigeria',
+  href: '/work/navi/',
+  photos: [
+    { src: '/media/navi/final-handle.webp', alt: 'Render of the final NAVI handle with its buttons and wrist strap.', caption: 'Final design', pos: '50% 50%' },
+    { src: '/media/navi/glow.webp', alt: 'Render of NAVI at night with the glow strip lit.', caption: 'Glow strip', pos: '62% 50%' },
+    { src: '/media/navi/prototype-electronics.webp', alt: 'The printed handle with the electronics fitted inside.', caption: 'Prototype', pos: '50% 50%' },
+    { src: '/media/navi/research-outdoor.webp', alt: 'The team talking with visually impaired students outdoors.', caption: 'User research', pos: '45% 50%' },
+  ],
+};
+
 const work = [
   {
-    no: '01',
-    title: 'Café Racer Concept',
-    text: 'A complete motorcycle modelled part by part, a frame redesigned until it passed, two parts planned for manufacture, and a 70-second product film.',
+    title: 'Café racer concept',
+    text: '217 parts modelled, frame and swingarm checked by hand against ANSYS, two parts drawn for manufacture, and a 70-second film.',
     tools: 'SolidWorks · ANSYS · Blender',
     status: '2026',
     href: '/work/cafe-racer/',
-    img: '/media/cafe/exploded.webp',
-    alt: 'Exploded view of the café racer: bodywork, frame, engine and wheels separated.',
+    video: '/media/hero-loop.mp4',
+    poster: '/media/hero-poster.webp',
+    alt: 'The café racer model separating into its sub-assemblies and coming back together.',
   },
   {
-    no: '02',
     title: 'Front wing in ground effect',
-    text: 'One wing, eleven ride heights, 180 km/h: where downforce peaks, why it stalls, and the ride height I would actually set.',
-    tools: 'ANSYS Fluent · 2D RANS',
+    text: 'Vehicle aerodynamics: one wing, eleven ride heights at 180 km/h. Where downforce peaks, why it stalls, and the ride height I would set.',
+    tools: 'ANSYS Fluent · CFD',
     status: '2026',
     href: '/work/front-wing/',
     img: '/media/wing/cfd_vel020.webp',
     alt: 'CFD velocity contours around an inverted wing close to the ground.',
   },
-  {
-    no: '03',
-    title: 'Navi smart cane',
-    text: 'A smart navigation cane built by a four-person team. I lead the electronics and embedded side; the product film is in progress.',
-    tools: 'SolidWorks · Blender',
-    status: 'In progress',
-    img: '/media/navi/handle-thumb.webp',
-    alt: 'Render of the Navi cane handle with its light strip and two buttons.',
-  },
-  {
-    no: '04',
-    title: '6-axis cinema robot arm',
-    text: 'Joint torques sized from first principles (J2 56.6 N·m, J3 28.1 N·m) and a column-mounted turret for the J1 to J3 drive.',
-    tools: 'First-principles dynamics',
-    status: 'In design',
-  },
-];
-
-const checks = [
-  { name: 'Swingarm, shock-link reaction', hand: '23 295 N', fea: '23 296 N', delta: '1 N' },
-  { name: 'Swingarm, pivot reaction', hand: '17 825 N', fea: '17 826 N', delta: '1 N' },
-  { name: 'Output shaft, bearing A', hand: '2 224 N', fea: '2 289.8 N', delta: '3.0%' },
-  { name: 'Output shaft, bearing B', hand: '2 782 N', fea: '2 848.5 N', delta: '2.4%' },
-  { name: 'Output shaft, Ø16 neck stress', hand: '183.5 MPa', fea: '206.1 MPa', delta: '+12%, shoulder Kt' },
-];
-
-const posts = [
-  {
-    no: '01',
-    title: 'A mechanic is not a mechanical engineer',
-    text: 'Six months as an apprentice in a car workshop before university: what carried over to the degree, what did not, and what I broke.',
-    date: 'October 2026',
-    href: '/blog/mechanic-apprenticeship/',
-  },
 ];
 ---
 
 <Base
-  title="Micheal Adediran: mechanical design"
-  description="Mechanical engineering student at the University of Lagos. CAD, simulation and design-for-manufacture work, with every FEA result checked by hand."
-  sheet="1 of 3"
-  dwg="MDR-001"
+  title="mikedoesrobots: Micheal Adediran, mechanical design"
+  description="Mechanical engineering student at the University of Lagos. NAVI smart cane, a café racer taken through FEA, and front-wing CFD."
+  image={photo}
+  width="home"
 >
-  <section class="hero wrap">
-    <h1>I design machines,<br />then check them <em>twice.</em></h1>
-
-    <div class="hero__row">
-      <p class="hero__lede">
-        Once by hand, once in ANSYS. When the two disagree, I stop and find out why before moving on. I'm a mechanical
-        engineering student in Lagos, working towards transmission and chassis design.
-      </p>
-      <div class="hero__cta">
-        <a class="btn" href="#work">See the work <span class="arrow">↓</span></a>
-        <a class="btn btn--ghost" href="#contact">Get in touch</a>
+  <section class="intro">
+    <div class="intro__head">
+      <img class="photo" src={photo} alt="Micheal Adediran" width="296" height="370" />
+      <div class="intro__name">
+        <h1>Micheal Adediran</h1>
+        <p class="intro__role">Mechanical engineering · University of Lagos</p>
       </div>
+      <p class="intro__lede">
+        I design products and simulate how they perform before they are built, with a particular interest in vehicles.
+        Right now: a smart cane for the visually impaired, a café racer frame taken through FEA, and a 6-axis robotic
+        arm.
+      </p>
     </div>
-
-    <div class="hero__media">
-      <video autoplay muted loop playsinline poster="/media/hero-poster.webp" aria-label="The café racer model separating into its sub-assemblies and coming back together.">
-        <source src="/media/hero-loop.mp4" type="video/mp4" />
-      </video>
-      <p class="hero__tag label">Café Racer Concept · 217 parts · SolidWorks → ANSYS → Blender</p>
-      <button class="btn btn--light hero__play" type="button" data-film-open>▶ Watch the film · 70 s</button>
+    <p class="status"><i></i>Open to 2027 internships and jobs</p>
+    <div class="links">
+      <a href={`mailto:${email}`}>Email</a>
+      <a href="https://www.linkedin.com/in/michealadediran1885/">LinkedIn</a>
+      <a href="https://github.com/brickflows">GitHub</a>
+      <a href="/portfolio/Micheal_Adediran_CV_NG.pdf">CV PDF</a>
+      <a href="https://www.youtube.com/watch?v=PtR7k8kXTPk">YouTube</a>
+      <a href="/portfolio/Micheal_Adediran_Portfolio.pdf">Portfolio PDF</a>
     </div>
   </section>
 
-  <section class="section wrap" id="work">
-    <div class="section__head">
-      <p class="label">Selected work</p>
-      <h2 class="h2">Four projects, taken <em>past</em> the pretty render.</h2>
-      <p>Each one is treated as if it had to be built: find the loads, analyse it, fix what fails, and plan how it would be made.</p>
-    </div>
+  <section class="section" id="work">
+    <p class="label">Work</p>
+    <ul class="grid">
+      <li class="wide">
+        <a class="card" href={navi.href}>
+          <div class="strip">
+            {
+              navi.photos.map((p) => (
+                <figure>
+                  <img src={p.src} alt={p.alt} loading="lazy" style={`object-position:${p.pos}`} />
+                  <figcaption>{p.caption}</figcaption>
+                </figure>
+              ))
+            }
+          </div>
+          <div class="card__body">
+            <h3>
+              {navi.title} <span class="arrow">→</span><span class="badge">In progress</span>
+            </h3>
+            <p>{navi.text}</p>
+            <div class="card__meta"><span>{navi.tools}</span><span>{navi.status}</span></div>
+          </div>
+        </a>
+      </li>
 
-    <ol class="work">
       {
-        work.map((item) => {
-          const Tag = item.href ? 'a' : 'div';
-          return (
-            <li class="reveal">
-              <Tag class="row" href={item.href}>
-                <span class="label">{item.no}</span>
-                <div class="row__main">
-                  <h3>
-                    {item.title} {item.href && <span class="arrow">→</span>}
-                  </h3>
-                  <p>{item.text}</p>
-                </div>
-                <div class="row__meta label">
-                  <span>{item.tools}</span>
-                  {item.href ? <span>{item.status}</span> : <b>{item.status}</b>}
-                </div>
-                {item.img ? (
-                  <div class="row__thumb">
-                    <img src={item.img} alt={item.alt} loading="lazy" />
-                  </div>
+        work.map((item) => (
+          <li>
+            <a class="card" href={item.href}>
+              <div class="card__media">
+                {item.video ? (
+                  <video autoplay muted loop playsinline poster={item.poster} aria-label={item.alt}>
+                    <source src={item.video} type="video/mp4" />
+                  </video>
                 ) : (
-                  <div class="row__thumb row__thumb--empty">
-                    <span class="label">Renders to come</span>
-                  </div>
+                  <img src={item.img} alt={item.alt} loading="lazy" />
                 )}
-              </Tag>
-            </li>
-          );
-        })
+              </div>
+              <div class="card__body">
+                <h3>
+                  {item.title} <span class="arrow">→</span>
+                </h3>
+                <p>{item.text}</p>
+                <div class="card__meta"><span>{item.tools}</span><span>{item.status}</span></div>
+              </div>
+            </a>
+          </li>
+        ))
       }
+
+      <li class="wide">
+        <div class="card card--soon">
+          <span class="plus">+</span>
+          <div class="card__body">
+            <h3>Next project</h3>
+            <p>In the works. Coming soon.</p>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="section" id="experience">
+    <p class="label">Experience</p>
+    <ol class="exp">
+      <li>
+        <p class="exp__when">Nov 2025 – now</p>
+        <div class="exp__main exp__main--photo">
+          <div>
+            <h3>Lagos SolidWorks User Group <span>(Lagos SWUG)</span></h3>
+            <p class="exp__role"><b>Public Relations Officer</b> · Jul 2026 – now</p>
+            <p class="exp__role"><b>Campus Ambassador</b>, University of Lagos · Nov 2025 – now</p>
+            <ul>
+              <li>Coordinated multiple student community events across Lagos campuses, as part of the organising committee.</li>
+              <li>Ran SolidWorks seminars and tutorials for 150 students: 3D modelling, engineering drawings and exam preparation.</li>
+              <li>Run the group's community outreach and promote its events to students.</li>
+            </ul>
+          </div>
+          <figure class="exp__photo">
+            <img src="/media/home/lswug.webp" alt="Micheal at a Lagos SolidWorks User Group event, wearing the event lanyard." loading="lazy" width="608" height="1080" />
+          </figure>
+        </div>
+      </li>
+      <li>
+        <p class="exp__when">May 2026 – now</p>
+        <div class="exp__main">
+          <h3>Decentralized Grid Task Force <span>· with Fraunhofer ISI</span></h3>
+          <p class="exp__role"><b>Research Volunteer</b> · Hybrid</p>
+          <ul>
+            <li>Studying whether second-life EV batteries can give Nigerian mini-grids affordable energy storage.</li>
+            <li>Ran community surveys and interviews with businesses.</li>
+            <li>Cross-referenced field data against published studies to map typical battery storage sizes across rural and mini-grid set-ups in Nigeria.</li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <p class="exp__when">May – Oct 2022</p>
+        <div class="exp__main">
+          <h3>D'leye Auto <span>· Lagos</span></h3>
+          <p class="exp__role"><b>Mechanic's Apprentice</b> · On-site</p>
+          <ul>
+            <li>Diagnosed faults and repaired or replaced engines, brakes, suspension and electrics in a Lagos workshop.</li>
+            <li>Learned how vehicles are assembled and serviced by taking them apart and rebuilding them by hand.</li>
+          </ul>
+          <a class="exp__link" href="/blog/mechanic-apprenticeship/">What carried over to the degree <span class="arrow">→</span></a>
+        </div>
+      </li>
     </ol>
   </section>
 
-  <section class="section method" id="method">
-    <div class="wrap">
-      <div class="section__head">
-        <p class="label">Method</p>
-        <h2 class="h2">Every result, found <em>twice.</em></h2>
-        <p>A stress plot is easy to produce and easy to believe. These are the checks from the café racer study, hand calculation against ANSYS.</p>
-      </div>
-
-      <div class="table-scroll reveal">
-        <table class="data">
-          <thead>
-            <tr>
-              <th scope="col">Check</th>
-              <th scope="col">By hand</th>
-              <th scope="col">ANSYS</th>
-              <th scope="col">Difference</th>
-            </tr>
-          </thead>
-          <tbody>
-            {
-              checks.map((row) => (
-                <tr>
-                  <td>{row.name}</td>
-                  <td class="num">{row.hand}</td>
-                  <td class="num">{row.fea}</td>
-                  <td class="delta">{row.delta}</td>
-                </tr>
-              ))
-            }
-          </tbody>
-        </table>
-      </div>
-
-      <p class="label caught__label">What the second check caught</p>
-      <div class="caught">
-        <article class="reveal">
-          <h3>A singularity, not a stress.</h3>
-          <p>
-            The biggest number on the screen rose 270.7 → 343.2 → 491.7 MPa as the mesh got finer. I checked the spline
-            by hand instead (FoS 3.4) and put the fix, an R0.5 run-out, on the drawing.
-          </p>
-        </article>
-        <article class="reveal">
-          <h3>The supports, not the part.</h3>
-          <p>
-            The first swingarm runs gave a 4.8 m deflection, then a link force of 18 992 N against 23 295 N by hand.
-            Modelling both holes as true pins brought the reactions to within 1 N.
-          </p>
-        </article>
-        <article class="reveal">
-          <h3>A real failure.</h3>
-          <p>
-            The link lever arm measured 119.28 mm, not the 159 mm I had assumed. Every linkage force rose 33%, the frame
-            failed again at 550.5 MPa, and four targeted changes brought it back to FoS 1.14.
-          </p>
-        </article>
-      </div>
-    </div>
+  <section class="section" id="coursework">
+    <p class="label">Coursework</p>
+    <ul class="courses">
+      <li>
+        <div>
+          <h3>Strength of Materials</h3>
+          <p>Hand-checked the café racer frame and swingarm against ANSYS: support reactions within 1 N.</p>
+        </div>
+        <span class="grade">A</span>
+      </li>
+      <li>
+        <div>
+          <h3>Continuum Mechanics</h3>
+          <p>The stress and strain theory under FEA: how I knew the café racer's spline-corner peak was a singularity, not a real stress.</p>
+        </div>
+        <span class="grade">B</span>
+      </li>
+      <li>
+        <div>
+          <h3>Design of Machine Elements</h3>
+          <p>Output shaft fatigue on a Goodman diagram (FoS 1.74) and gear-tooth bending checks for the café racer.</p>
+        </div>
+        <span class="grade">A</span>
+      </li>
+      <li>
+        <div>
+          <h3>Mechanics of Machines</h3>
+          <p>Forces through the café racer's rising-rate shock linkage, and joint torques for the 6-axis robot arm.</p>
+        </div>
+        <span class="grade">A</span>
+      </li>
+      <li>
+        <div>
+          <h3>Manufacturing Processes</h3>
+          <p>A machining plan for the output shaft, a casting review of the engine case, and NAVI's 3D-printed parts.</p>
+        </div>
+        <span class="grade">A</span>
+      </li>
+      <li>
+        <div>
+          <h3>Numerical Methods II</h3>
+          <p>Derive by hand, then code in MATLAB and Python: the same habit behind my mesh-convergence checks.</p>
+        </div>
+        <span class="grade">B</span>
+      </li>
+    </ul>
   </section>
 
-  <section class="section wrap" id="about">
-    <div class="section__head">
-      <p class="label">About</p>
-      <h2 class="h2">Engineer first, <em>renders</em> second.</h2>
-    </div>
-
-    <div class="about">
-      <div class="about__bio reveal">
-        <p>
-          I'm Micheal, in year three of a five-year mechanical engineering degree at the University of Lagos. Before
-          university I spent six months as a mechanic's apprentice at D'leye Automobile.
-        </p>
-        <p>
-          Alongside the degree I run CADmint, a CAD and simulation service, and Panoptes, an aerial photography and
-          survey business. I also teach SolidWorks to other students in the faculty.
-        </p>
+  <section class="section" id="about">
+    <p class="label">About</p>
+    <dl class="facts">
+      <div>
+        <dt>Studying</dt>
+        <dd>B.Sc. Mechanical Engineering, University of Lagos <span>· 2028</span></dd>
       </div>
-
-      <dl class="facts reveal">
-        <div>
-          <dt class="label">Studying</dt>
-          <dd>B.Sc. Mechanical Engineering, University of Lagos <span>Graduating 2028</span></dd>
-        </div>
-        <div>
-          <dt class="label">Target role</dt>
-          <dd>Design engineer, transmission and chassis</dd>
-        </div>
-        <div>
-          <dt class="label">Tools</dt>
-          <dd>SolidWorks (CSWA) · ANSYS Mechanical and Fluent · MSC Adams · Creo · MATLAB · Python · Blender</dd>
-        </div>
-        <div>
-          <dt class="label">Research</dt>
-          <dd>
-            Volunteer, Decentralized Grid Task Force
-            <span>Second-life EV batteries for Nigerian mini-grids, with Fraunhofer ISI as partner institution</span>
-          </dd>
-        </div>
-        <div>
-          <dt class="label">Community</dt>
-          <dd>Public Relations Officer, Lagos SolidWorks User Group <span>Campus ambassador in 2025</span></dd>
-        </div>
-        <div>
-          <dt class="label">Recognition</dt>
-          <dd>
-            2nd place, CJID competition 2025 (HealthMate)
-            <span>3rd place, Innovate Local (Transidime)</span>
-          </dd>
-        </div>
-      </dl>
-    </div>
-  </section>
-
-  <section class="section blog" id="blog">
-    <div class="wrap">
-      <div class="section__head">
-        <p class="label">Blog</p>
-        <h2 class="h2">Notes from <em>outside</em> the CAD.</h2>
+      <div>
+        <dt>Running</dt>
+        <dd>CADmint <span>(CAD and simulation)</span> · Panoptes <span>(aerial survey)</span></dd>
       </div>
-
-      <ol class="work">
-        {
-          posts.map((post) => (
-            <li class="reveal">
-              <a class="row row--post" href={post.href}>
-                <span class="label">{post.no}</span>
-                <div class="row__main">
-                  <h3>
-                    {post.title} <span class="arrow">→</span>
-                  </h3>
-                  <p>{post.text}</p>
-                </div>
-                <div class="row__meta label">
-                  <span>{post.date}</span>
-                </div>
-              </a>
-            </li>
-          ))
-        }
-      </ol>
-    </div>
+      <div>
+        <dt>Designing</dt>
+        <dd>6-axis cinema robot arm <span>· joint torques sized from first principles</span></dd>
+      </div>
+      <div>
+        <dt>Tools</dt>
+        <dd>SolidWorks (CSWP) · ANSYS Mechanical and Fluent · MSC Adams · MATLAB · Python · Blender</dd>
+      </div>
+      <div>
+        <dt>Recognition</dt>
+        <dd>
+          Top 2 in Nigeria, top 10 in Africa, AAKRUTI 2026 (NAVI) <span>· 2nd, CJID 2025 (HealthMate) · 3rd, Innovate Local (Transidime)</span>
+        </dd>
+      </div>
+      <div>
+        <dt>Writing</dt>
+        <dd><a href="/blog/mechanic-apprenticeship/">A mechanic is not a mechanical engineer →</a></dd>
+      </div>
+    </dl>
   </section>
-
-  <dialog class="film" aria-label="Café Racer Concept film">
-    <button class="film__close label" type="button" data-film-close>Close ✕</button>
-    <video controls preload="none" playsinline poster="/media/cafe/hero.webp">
-      <source src="/media/cafe-racer-film.mp4" type="video/mp4" />
-    </video>
-  </dialog>
 </Base>
-
-<script>
-  const dialog = document.querySelector<HTMLDialogElement>('dialog.film');
-  const film = dialog?.querySelector('video');
-
-  document.querySelector('[data-film-open]')?.addEventListener('click', () => {
-    dialog?.showModal();
-    film?.play();
-  });
-  document.querySelector('[data-film-close]')?.addEventListener('click', () => dialog?.close());
-  dialog?.addEventListener('click', (event) => {
-    if (event.target === dialog) dialog.close();
-  });
-  dialog?.addEventListener('close', () => film?.pause());
-
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.querySelector<HTMLVideoElement>('.hero__media video')?.pause();
-  }
-</script>
