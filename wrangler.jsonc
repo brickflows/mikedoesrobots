@@ -1,0 +1,11 @@
+// Cloudflare Workers config: the site is fully static, so the Worker only serves
+// the files `npm run build` writes to dist/. Having this file stops `wrangler deploy`
+// from trying to auto-configure Astro with the Cloudflare adapter.
+{
+  "name": "mikedoesrobots",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
