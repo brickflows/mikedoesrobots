@@ -44,7 +44,10 @@ const email = 'michealadedirann@gmail.com';
     <div class="page">
       <header class="top" id="top">
         <a class="brand" href="/">mikedoesrobots<span>.com</span></a>
-        <nav aria-label="Main">
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Menu">
+          <span></span>
+        </button>
+        <nav id="main-nav" aria-label="Main">
           <a href="/work/">Work</a>
           <a href="/#experience">Experience</a>
           <a href="/#about">About</a>
@@ -77,6 +80,16 @@ const email = 'michealadedirann@gmail.com';
     </div>
 
     <script>
+      // Phone menu: the button opens and closes the links; picking a link closes it again.
+      const top = document.querySelector('.top');
+      const menuBtn = document.querySelector<HTMLButtonElement>('.menu-btn');
+      const setMenu = (open: boolean) => {
+        top?.classList.toggle('is-open', open);
+        menuBtn?.setAttribute('aria-expanded', String(open));
+      };
+      menuBtn?.addEventListener('click', () => setMenu(!top?.classList.contains('is-open')));
+      document.querySelectorAll('#main-nav a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.querySelectorAll<HTMLVideoElement>('video[autoplay]').forEach((v) => v.pause());
       }

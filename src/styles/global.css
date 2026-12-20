@@ -150,6 +150,62 @@ a:hover .arrow {
   color: var(--muted);
 }
 
+/* Phone-only menu button (three lines); hidden on wider screens. */
+.menu-btn {
+  display: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.menu-btn span,
+.menu-btn span::before,
+.menu-btn span::after {
+  display: block;
+  width: 16px;
+  height: 1.5px;
+  border-radius: 1px;
+  background: currentColor;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.menu-btn span {
+  position: relative;
+}
+
+.menu-btn span::before,
+.menu-btn span::after {
+  content: '';
+  position: absolute;
+  left: 0;
+}
+
+.menu-btn span::before {
+  top: -5px;
+}
+
+.menu-btn span::after {
+  top: 5px;
+}
+
+.top.is-open .menu-btn span {
+  background: transparent;
+}
+
+.top.is-open .menu-btn span::before {
+  transform: translateY(5px) rotate(45deg);
+}
+
+.top.is-open .menu-btn span::after {
+  transform: translateY(-5px) rotate(-45deg);
+}
+
 .top nav a:hover,
 .links a:hover,
 .facts a:hover,
@@ -1081,13 +1137,81 @@ a.card:hover h3 .arrow {
 /* ---------- small screens ---------- */
 
 @media (max-width: 640px) {
+  .page {
+    padding: 0 16px 48px;
+  }
+
+  /* Brand and menu button on one line; the links drop down under them when opened. */
   .top {
+    flex-wrap: wrap;
+    padding: 10px 0;
+  }
+
+  .menu-btn {
+    display: grid;
+  }
+
+  .top nav {
+    display: none;
+    flex-basis: 100%;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
+    gap: 0;
+    font-size: 15px;
+  }
+
+  .top.is-open nav {
+    display: flex;
+  }
+
+  .top nav a {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .cs-head {
+    padding-top: 6px;
+  }
+
+  .cs-head h1 {
+    margin-top: 12px;
+  }
+
+  /* /work on a phone: less space between projects, title and button on one line, two pictures per row. */
+  .wk {
+    margin-top: 24px;
+    padding-top: 22px;
+  }
+
+  .wk > * + * {
+    margin-top: 14px;
+  }
+
+  .wk__head {
+    flex-wrap: nowrap;
+    align-items: flex-end;
+  }
+
+  .wk__head h2 {
+    margin-top: 8px;
+    font-size: 20px;
+  }
+
+  .wk__head .btn {
+    padding: 7px 12px;
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+
+  .wk .pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
   }
 
   .intro {
+    padding: 14px 0 8px;
+  }
+
+  .section {
     padding-top: 28px;
   }
 
