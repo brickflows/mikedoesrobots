@@ -979,16 +979,6 @@ a.card:hover h3 .arrow {
 
 /* ---------- all-work page (/work/) ---------- */
 
-a.inline {
-  text-decoration: underline;
-  text-decoration-color: #cfcfcb;
-  text-underline-offset: 3px;
-}
-
-a.inline:hover {
-  text-decoration-color: var(--ink);
-}
-
 .wk-index {
   margin-top: 24px;
 }
@@ -1034,7 +1024,16 @@ a.inline:hover {
   letter-spacing: 0;
 }
 
-.wk > h2 {
+/* Title on the left, View more button on the right. */
+.wk__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 16px;
+}
+
+.wk__head h2 {
   margin-top: 12px;
   font-size: 26px;
   font-weight: 600;
@@ -1043,39 +1042,12 @@ a.inline:hover {
   text-wrap: balance;
 }
 
-.wk__lede {
-  font-size: 15.5px;
-  line-height: 1.6;
-  color: #333;
-}
-
-.wk .spec {
-  margin-top: 20px;
+.wk__head .btn {
+  flex: none;
 }
 
 .wk .facts dd {
   color: var(--text);
-}
-
-.wk__more {
-  display: inline-block;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--ink);
-}
-
-.wk__issue {
-  padding: 18px 20px;
-  border-left: 2px solid var(--ink);
-  border-radius: 0 var(--r) var(--r) 0;
-  background: var(--card);
-  box-shadow: 0 0 0 1px var(--line);
-  font-size: 14.5px;
-  color: var(--text);
-}
-
-.wk__issue > * + * {
-  margin-top: 12px;
 }
 
 /* ---------- portfolio and CV pages ---------- */
