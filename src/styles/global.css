@@ -979,20 +979,6 @@ a.card:hover h3 .arrow {
 
 /* ---------- all-work page (/work/) ---------- */
 
-.wk-index {
-  margin-top: 24px;
-}
-
-.wk-index td a {
-  color: var(--ink);
-  font-weight: 500;
-}
-
-.wk-index td a:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
 .wk {
   margin-top: 48px;
   padding-top: 40px;

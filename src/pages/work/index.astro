@@ -2,13 +2,6 @@
 import Base from '../../layouts/Base.astro';
 
 // Every project on one page: the goal, what I did, two pictures. Projects with their own page get a View more button.
-const index = [
-  { id: 'navi', title: 'NAVI smart cane', year: '2026', kind: 'Team of 4', result: 'Top 2 Nigeria, top 10 Africa' },
-  { id: 'cafe-racer', title: 'Café racer concept', year: '2026', kind: 'Independent', result: 'Frame FoS 0.27 → 1.14' },
-  { id: 'front-wing', title: 'Front wing in ground effect', year: '2026', kind: 'Independent', result: '+47% downforce, stall mapped' },
-  { id: 'transidime', title: 'Transidime translation hub', year: '2025', kind: 'Team', result: '3rd place, ₦250,000 grant' },
-  { id: 'robot-arm', title: '6-axis cinema robot arm', year: 'Now', kind: 'Independent', result: 'In progress' },
-];
 ---
 
 <Base
@@ -19,29 +12,9 @@ const index = [
   <header class="cs-head">
     <div class="cs-head__top label">
       <a href="/">← Home</a>
-      <span>{index.length} projects</span>
+      <span>5 projects</span>
     </div>
     <h1>All <em>work</em></h1>
-
-    <div class="table-scroll wk-index">
-      <table class="data">
-        <thead>
-          <tr><th scope="col">Project</th><th scope="col">Year</th><th scope="col">Type</th><th scope="col">Result</th></tr>
-        </thead>
-        <tbody>
-          {
-            index.map((p) => (
-              <tr>
-                <td><a href={`#${p.id}`}>{p.title}</a></td>
-                <td class="num">{p.year}</td>
-                <td class="num">{p.kind}</td>
-                <td class="num">{p.result}</td>
-              </tr>
-            ))
-          }
-        </tbody>
-      </table>
-    </div>
   </header>
 
   <section class="wk" id="navi">
