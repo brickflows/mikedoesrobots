@@ -1,7 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 
-const pdf = '/portfolio/Micheal_Adediran_Portfolio.pdf';
+// The pages below are images, so the portfolio reads instantly. The light PDF is the same file with
+// pictures sized for a screen (scripts/prep-docs.py); the full one is kept for print.
+const pdf = '/portfolio/Micheal_Adediran_Portfolio_web.pdf';
+const pdfFull = '/portfolio/Micheal_Adediran_Portfolio.pdf';
+const page = (i: number) => String(i + 1).padStart(2, '0');
 
 // One entry per PDF page. Link boxes are the PDF's own link rectangles, as percentages of the page.
 const pages = [
@@ -53,31 +57,35 @@ const pages = [
   <header class="cs-head wrap">
     <div class="cs-head__top label">
       <a href="/">← Home</a>
-      <span>PDF · 16 pages · 18.6 MB</span>
+      <span>16 pages</span>
     </div>
     <h1>Design <em>portfolio</em></h1>
     <p class="cs-head__lede">
       Four case studies from the café racer and front wing projects, two manufacturing plans and two team projects.
-      Read it here or download the PDF.
+      All 16 pages are below; the PDF is there if you want a copy.
     </p>
     <div class="pf-cta">
-      <a class="btn" href={pdf} download>Download PDF <span class="arrow">↓</span></a>
-      <a class="btn btn--ghost" href={pdf} target="_blank" rel="noopener">Open PDF</a>
+      <a class="btn" href={pdf} download>Download PDF · 4.3 MB <span class="arrow">↓</span></a>
+      <a class="btn btn--ghost" href={pdfFull} target="_blank" rel="noopener">Full quality · 18.6 MB</a>
     </div>
   </header>
 
   <ol class="pf wrap">
     {
-      pages.map((page, i) => (
+      pages.map((p, i) => (
         <li class="pf__page">
           <img
-            src={`/media/portfolio/p${String(i + 1).padStart(2, '0')}.webp`}
-            alt={`Page ${i + 1} of 16. ${page.alt}`}
+            src={`/media/portfolio/sm/p${page(i)}.webp`}
+            srcset={`/media/portfolio/sm/p${page(i)}.webp 1000w, /media/portfolio/p${page(i)}.webp 2000w`}
+            sizes="(max-width: 1080px) 100vw, 1040px"
+            alt={`Page ${i + 1} of 16. ${p.alt}`}
             width="2000"
             height="1414"
-            loading={i === 0 ? 'eager' : 'lazy'}
+            loading={i < 2 ? 'eager' : 'lazy'}
+            fetchpriority={i === 0 ? 'high' : 'auto'}
+            decoding="async"
           />
-          {page.links?.map((link) => (
+          {p.links?.map((link) => (
             <a
               href={link.href}
               aria-label={link.label}

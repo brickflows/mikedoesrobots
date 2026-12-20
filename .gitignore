@@ -3,3 +3,6 @@ dist/
 .astro/
 .DS_Store
 .wrangler/
+
+# cv/build.py's working files (HTML with embedded fonts, Edge profile)
+cv/.build/
