@@ -1,0 +1,301 @@
+---
+import Base from '../../layouts/Base.astro';
+
+// Every project in one place, in more detail than the PDF portfolio. Projects with their own page link to it;
+// Transidime lives only here for now.
+const index = [
+  { id: 'navi', title: 'NAVI smart cane', year: '2026', kind: 'Team of 4', result: 'Top 2 Nigeria, top 10 Africa' },
+  { id: 'cafe-racer', title: 'Café racer concept', year: '2026', kind: 'Independent', result: 'Frame FoS 0.27 → 1.14' },
+  { id: 'front-wing', title: 'Front wing in ground effect', year: '2026', kind: 'Independent', result: '+47% downforce, stall mapped' },
+  { id: 'transidime', title: 'Transidime translation hub', year: '2025', kind: 'Team', result: '3rd place, ₦250,000 grant' },
+  { id: 'robot-arm', title: '6-axis cinema robot arm', year: 'Now', kind: 'Independent', result: 'In progress' },
+];
+---
+
+<Base
+  title="All work: Micheal Adediran"
+  description="Every project in full: the NAVI smart cane, a café racer taken through FEA, front-wing CFD, the Transidime translation hub and a robot arm in progress. My role, the numbers, what went wrong and what I changed."
+  image="/media/cafe/hero.webp"
+>
+  <header class="cs-head">
+    <div class="cs-head__top label">
+      <a href="/">← Home</a>
+      <span>{index.length} projects</span>
+    </div>
+    <h1>All work, <em>in full.</em></h1>
+    <p class="cs-head__lede">
+      Everything I have designed, analysed or built: what the problem was, which part was mine, the numbers, and what
+      went wrong along the way. The <a class="inline" href="/portfolio/">PDF portfolio</a> is the 16-page summary; this
+      is the long version.
+    </p>
+
+    <div class="table-scroll wk-index">
+      <table class="data">
+        <thead>
+          <tr><th scope="col">Project</th><th scope="col">Year</th><th scope="col">Type</th><th scope="col">Result</th></tr>
+        </thead>
+        <tbody>
+          {
+            index.map((p) => (
+              <tr>
+                <td><a href={`#${p.id}`}>{p.title}</a></td>
+                <td class="num">{p.year}</td>
+                <td class="num">{p.kind}</td>
+                <td class="num">{p.result}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </header>
+
+  <!-- 01 · NAVI -->
+  <section class="wk" id="navi">
+    <p class="wk__tag label"><b>01</b>Team project · AAKRUTI 2026 (Dassault Systèmes)</p>
+    <h2>NAVI <em>smart cane</em></h2>
+    <p class="wk__lede">
+      A smart add-on for the white cane, designed with six visually impaired students at the University of Lagos. Two
+      sensors vibrate before you reach an obstacle, a camera names what is ahead through the phone, a roller tip turns
+      every way, a glow strip shows at night and one press sounds an alarm.
+    </p>
+
+    <dl class="spec">
+      <div><dt class="label">My role</dt><dd>Simulation, renders, mechanical design, 3D printing</dd></div>
+      <div><dt class="label">Team</dt><dd>4, mentored by Dr. Adebayo Ogundare</dd></div>
+      <div><dt class="label">Tools</dt><dd>SolidWorks · SW Simulation · Blender · ESP32</dd></div>
+      <div><dt class="label">Result</dt><dd>Top 2 Nigeria, top 10 Africa</dd></div>
+    </dl>
+
+    <div class="trio">
+      <figure class="fig fig--crop">
+        <img src="/media/navi/research-outdoor.webp" alt="The team talking with visually impaired students outdoors on campus." loading="lazy" />
+        <figcaption>User research with six daily cane users.</figcaption>
+      </figure>
+      <figure class="fig fig--crop">
+        <img src="/media/navi/print-too-big.webp" alt="The first printed handle, held in the hand, clearly oversized." loading="lazy" />
+        <figcaption>First print: too big, so it was shrunk and reprinted.</figcaption>
+      </figure>
+      <figure class="fig fig--crop">
+        <img src="/media/navi/prototype-electronics.webp" alt="The printed handle opened up with the electronics fitted inside." loading="lazy" />
+        <figcaption>Working prototype, about ₦72,000 in parts.</figcaption>
+      </figure>
+    </div>
+
+    <dl class="facts">
+      <div>
+        <dt>Problem</dt>
+        <dd>A white cane only finds what it touches at ground level. It misses the gutter a fast walker reaches too late, the signboard at head height, and the driver who can't see you at night.</dd>
+      </div>
+      <div>
+        <dt>What I did</dt>
+        <dd>
+          Ran the structural simulations in SolidWorks Simulation (the full cane under 100 N, then factor of safety) and made
+          the renders used in the pitch. Then led the mechanical design: a handle split into halves so the electronics sit
+          inside, a four-segment folding shaft with printed joiners, and swappable tips including an omni roller. Printed
+          and reprinted the handle until it fitted the hand.
+        </dd>
+      </div>
+      <div>
+        <dt>Numbers</dt>
+        <dd>Sensing up to 4 m (ultrasonic + LiDAR) · prototype ₦72,000 · target price ₦140,000, against ₦340,000+ for imported sensor canes</dd>
+      </div>
+      <div>
+        <dt>Learned</dt>
+        <dd>A part that looks right on screen can be wrong in the hand: the first handle passed in CAD and failed the moment someone held it. Print early, at full size.</dd>
+      </div>
+    </dl>
+
+    <a class="wk__more" href="/work/navi/">Full case study: users, design, electronics, checks <span class="arrow">→</span></a>
+  </section>
+
+  <!-- 02 · Café racer -->
+  <section class="wk" id="cafe-racer">
+    <p class="wk__tag label"><b>02</b>Independent project · 2026</p>
+    <h2>Café racer <em>concept</em></h2>
+    <p class="wk__lede">
+      A complete motorcycle rebuilt in SolidWorks from a training model, then treated as if it had to be built and
+      ridden: loads found, frame, swingarm and gearbox analysed, what failed fixed, two parts planned for manufacture,
+      and a 70-second product film.
+    </p>
+
+    <dl class="spec">
+      <div><dt class="label">CAD</dt><dd>198 parts, 41 assemblies, 42 drawings</dd></div>
+      <div><dt class="label">Frame</dt><dd>FoS 0.27 → 1.14</dd></div>
+      <div><dt class="label">Output shaft</dt><dd>Fatigue FoS 1.74, infinite life</dd></div>
+      <div><dt class="label">Tools</dt><dd>SolidWorks · ANSYS · Blender</dd></div>
+    </dl>
+
+    <figure class="fig fig--render">
+      <img src="/media/cafe/hero.webp" alt="The café racer in powder blue with orange wheels." loading="lazy" />
+    </figure>
+
+    <div class="pair">
+      <figure class="fig">
+        <img src="/media/cafe/before_stress.webp" alt="ANSYS stress plot of the original frame with a peak in the braces near the shock mount." loading="lazy" />
+        <figcaption>Before: 1692.6 MPa in the braces by the shock mount. FoS 0.27.</figcaption>
+      </figure>
+      <figure class="fig">
+        <img src="/media/cafe/final_stress.webp" alt="ANSYS stress plot of the redesigned frame with lower, spread-out stress." loading="lazy" />
+        <figcaption>After: 404.0 MPa, same outside shape. FoS 1.14.</figcaption>
+      </figure>
+    </div>
+
+    <div class="table-scroll">
+      <table class="data">
+        <thead>
+          <tr><th scope="col">Study</th><th scope="col">What I found</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Frame</td><td class="num">The load entered through Ø12 solid bars in bending. Re-routing the load path, not thickening one tube, took peak stress 4.2× lower for +13% mass.</td></tr>
+          <tr><td>Swingarm</td><td class="num">A sideways hit governs (434.1 MPa, FoS 1.06), not the chain pull my hand calc flagged: the chain loads the arm in tension, 36 MPa.</td></tr>
+          <tr><td>Transmission</td><td class="num">75.4 N·m on a Ø16 neck passes fatigue (Goodman, n = 1.74). The 1st-gear teeth don't: 1511 MPa against a 379 MPa limit.</td></tr>
+          <tr><td>Manufacture</td><td class="num">Output shaft: seven ops from 8620 bar to ground journal. Engine case: seven casting fixes, and a bearing seat redrawn to a part you can buy.</td></tr>
+          <tr><td>Validation</td><td class="num">Six rigid-body modes in a free-free run, steering-head reaction 2.0% from hand calc, peak moved 3.2% on mesh halving.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <dl class="facts">
+      <div>
+        <dt>Learned</dt>
+        <dd>My first instinct, upsizing the tube with the peak stress, did nothing (661.5 → 675.9 MPa). Follow the load path before adding material, and treat a peak that grows with every mesh refinement as a singularity to check by hand.</dd>
+      </div>
+    </dl>
+
+    <a class="wk__more" href="/work/cafe-racer/">Full case study, with the film <span class="arrow">→</span></a>
+  </section>
+
+  <!-- 03 · Front wing -->
+  <section class="wk" id="front-wing">
+    <p class="wk__tag label"><b>03</b>Independent study · 2026</p>
+    <h2>Front wing in <em>ground effect</em></h2>
+    <p class="wk__lede">
+      An F1 front wing runs centimetres off the road, where ground effect can add downforce or suddenly take it away. I
+      mapped how downforce, drag and the flow change with ride height for a single inverted NACA 4412, and turned that
+      into a ride-height recommendation.
+    </p>
+
+    <dl class="spec">
+      <div><dt class="label">Sweep</dt><dd>11 ride heights, 250 → 15 mm</dd></div>
+      <div><dt class="label">Peak</dt><dd>+47% downforce at 44 mm</dd></div>
+      <div><dt class="label">Then</dt><dd>−16% downforce, 4.5× drag by 15 mm</dd></div>
+      <div><dt class="label">Tools</dt><dd>ANSYS Fluent · 2D RANS, k-ω SST</dd></div>
+    </dl>
+
+    <div class="pair">
+      <figure class="fig">
+        <img src="/media/wing/ground_effect_curve.webp" alt="Downforce coefficient and efficiency against ride height, peaking near h/c 0.175." loading="lazy" />
+        <figcaption>Downforce climbs, plateaus, then falls as the gap closes.</figcaption>
+      </figure>
+      <figure class="fig">
+        <img src="/media/wing/cfd_vel006.webp" alt="Velocity contours at 15 mm ride height with a large separated wake." loading="lazy" />
+        <figcaption>At 15 mm the rear 43% of the underside separates.</figcaption>
+      </figure>
+    </div>
+
+    <dl class="facts">
+      <div>
+        <dt>Validation</dt>
+        <dd>Checked against reference data before the sweep: C<sub>L</sub> 0.902 against 0.875–0.915, wall y+ ≤ 1.8 on 107,000–148,000 cells with 25 prism layers.</dd>
+      </div>
+      <div>
+        <dt>Finding</dt>
+        <dd>Below about 44 mm the separated zone under the wing grows faster than the gap suction, so downforce falls while drag climbs. The same loop is behind porpoising.</dd>
+      </div>
+      <div>
+        <dt>Call</dt>
+        <dd>Set the wing at 50 mm, not at the peak: 99.5% of maximum downforce, 11% better efficiency, and 6 mm of margin before heave or braking pitch pushes it onto the falling side.</dd>
+      </div>
+    </dl>
+
+    <a class="wk__more" href="/work/front-wing/">Full case study <span class="arrow">→</span></a>
+  </section>
+
+  <!-- 04 · Transidime -->
+  <section class="wk" id="transidime">
+    <p class="wk__tag label"><b>04</b>Team project · Innovate Local 2025, first edition</p>
+    <h2>Transidime: <em>plug-in translation hub</em></h2>
+    <p class="wk__lede">
+      Travellers can't follow the people around them in another language. Transidime is a pocket hub: you plug your
+      earphones into it and hear the people around you in your own language. The electronics work, and the team is
+      finalising the enclosure.
+    </p>
+
+    <dl class="spec">
+      <div><dt class="label">My role</dt><dd>Casing design: the 3D-printed housing</dd></div>
+      <div><dt class="label">Inside</dt><dd>Pi Zero W · ReSpeaker 2-mic HAT · 2 × 18650</dd></div>
+      <div><dt class="label">Tools</dt><dd>SolidWorks · FDM 3D printing</dd></div>
+      <div><dt class="label">Result</dt><dd>3rd place, ₦250,000 grant to build it</dd></div>
+    </dl>
+
+    <div class="pair">
+      <figure class="fig fig--crop">
+        <img src="/media/transidime/in-hand.webp" alt="The white 3D-printed Transidime housing held in the palm, with a round speaker grille on the front." loading="lazy" width="608" height="1080" />
+        <figcaption>The printed housing, sized to sit in the palm.</figcaption>
+      </figure>
+      <figure class="fig fig--crop">
+        <img src="/media/transidime/open-electronics.webp" alt="The housing opened, with the step-down converter, wiring and battery holder inside the base and the speaker on the cover." loading="lazy" width="608" height="1080" />
+        <figcaption>Opened up: the base holds the electronics, the cover carries the speaker.</figcaption>
+      </figure>
+    </div>
+
+    <dl class="facts">
+      <div>
+        <dt>What I did</dt>
+        <dd>
+          Modelled the electronics in SolidWorks (Raspberry Pi Zero W, ReSpeaker 2-mic HAT, a twin 18650 battery holder and
+          an XL4015 step-down converter), then designed a two-part housing around them: a base that holds the boards and
+          battery, and a cover with the speaker grille. Shaped for the hand, then printed.
+        </dd>
+      </div>
+      <div>
+        <dt>Result</dt>
+        <dd>Third place at the first edition of Innovate Local, and a ₦250,000 grant to build the product.</dd>
+      </div>
+    </dl>
+
+    <div class="wk__issue">
+      <p class="label">An issue during assembly</p>
+      <p>
+        The focus at the time was ergonomics, and that led to a big oversight. After I added the fillets and surface
+        curves, the cover was left only 1 mm thick. Printed, some areas felt like single-line threads, and the cover broke
+        when force was applied to it. The casing also had no clearance for the cover to fit.
+      </p>
+      <table class="data">
+        <thead>
+          <tr><th scope="col"></th><th scope="col">First print</th><th scope="col">Fix</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Cover thickness</td><td class="num">1 mm</td><td class="delta">2.5 mm</td></tr>
+          <tr><td>Cover-to-casing tolerance</td><td class="num">none</td><td class="delta">0.5 mm</td></tr>
+        </tbody>
+      </table>
+      <p>The fix was to remodel the parts in SolidWorks with those values.</p>
+    </div>
+
+    <dl class="facts">
+      <div>
+        <dt>Learned</dt>
+        <dd>Fillets and surface curves quietly eat into a wall. Check the thinnest section after the styling features go on, not before, and design every printed fit with a clearance.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <!-- 05 · Robot arm -->
+  <section class="wk" id="robot-arm">
+    <p class="wk__tag label"><b>05</b>Independent project · in progress</p>
+    <h2>6-axis cinema <em>robot arm</em></h2>
+    <p class="wk__lede">
+      A six-axis arm for moving a camera. I'm sizing the joint torques from first principles, using the methods from
+      Mechanics of Machines, before choosing motors and gearboxes.
+    </p>
+    <div class="card card--soon">
+      <span class="plus">+</span>
+      <div class="card__body">
+        <h3>Write-up coming</h3>
+        <p>The full design will go here once the torque sizing is done.</p>
+      </div>
+    </div>
+  </section>
+</Base>

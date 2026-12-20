@@ -11,21 +11,21 @@ const m = '/media/navi';
 >
   <header class="cs-head">
     <div class="cs-head__top label">
-      <a href="/#work">← All work</a>
+      <a href="/work/">← All work</a>
       <span>Team project · AAKRUTI 2026 · Top 2 Nigeria, top 10 Africa</span>
     </div>
     <h1>NAVI <em>smart cane</em></h1>
     <p class="cs-head__lede">
       A white cane finds what it touches at ground level. It misses the gutter a fast walker reaches too late, the
       signboard at head height, and the driver who can't see you at night. NAVI adds to the cane without replacing it,
-      and it was shaped by the students who use one every day. I lead the mechanical design and 3D printing.
+      and it was shaped by the students who use one every day. I ran the structural simulations and renders, then led the mechanical design and 3D printing.
     </p>
 
     <dl class="spec">
       <div><dt class="label">Sensing</dt><dd>Up to 4 m, ultrasonic + LiDAR</dd></div>
       <div><dt class="label">Prototype</dt><dd>₦72,000 in parts and printing</dd></div>
       <div><dt class="label">Price</dt><dd>₦140,000, one build</dd></div>
-      <div><dt class="label">My role</dt><dd>Mechanical design & 3D printing</dd></div>
+      <div><dt class="label">My role</dt><dd>Simulation, renders, mechanical design & 3D printing</dd></div>
     </dl>
 
     <figure class="cs-media">
@@ -209,6 +209,12 @@ const m = '/media/navi';
     <div class="chapter__side label"><b>E</b>Checks</div>
     <div class="chapter__body">
       <h2>Load it, <em>then let it breathe.</em></h2>
+      <div class="prose">
+        <p>
+          Before anything was printed, I ran the structural simulations in SolidWorks Simulation: the whole cane under a
+          100 N load, then its factor of safety. I also made the renders the team used to pitch the design.
+        </p>
+      </div>
       <div class="pair">
         <figure class="fig">
           <img src={`${m}/strength-stress.webp`} alt="SolidWorks stress plot of the full cane under a 100 newton load." loading="lazy" />
